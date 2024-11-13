@@ -1,0 +1,25 @@
+#cloud-config
+autoinstall:
+  version: 1
+  early-commands:
+      # workaround to stop ssh for packer as it thinks it timed out
+      - sudo systemctl stop ssh.service
+      - sudo systemctl stop ssh.socket
+  locale: en_US.UTF-8
+  keyboard:
+      layout: "us"
+  packages: [net-tools]
+  identity:
+      hostname: ubuntu
+      username: administrator
+      password: "{{ lin_hash }}"
+  ssh:
+      install-server: yes
+      allow-pw: yes
+  storage:
+      layout:
+          name: lvm
+  user-data:
+      disable_root: false
+  late-commands:
+    - echo 'administrator ALL=(ALL) NOPASSWD:ALL' > /target/etc/sudoers.d/administrator

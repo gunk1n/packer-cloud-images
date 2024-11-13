@@ -1,0 +1,4 @@
+prepare:
+  stage: prepare
+  script:
+    - bin/packer init packer_config/config.pkr.hcl

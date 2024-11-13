@@ -1,0 +1,4 @@
+stages:
+  - prepare
+  - iso-ubuntu2404
+  - img-ubuntu2404

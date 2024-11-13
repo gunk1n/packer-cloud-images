@@ -1,0 +1,10 @@
+#cloud-config
+
+ssh_pwauth: true
+users:
+  - name: administrator
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    groups: users
+    lock_passwd: false
+    passwd: "{{ lin_hash }}"

@@ -1,0 +1,10 @@
+variables:
+  OS: ""
+workflow:
+  name: $PIPELINE_NAME
+  rules:
+    - if: $OS != ""
+      variables:
+        PIPELINE_NAME: "Build OS: $OS"
+
+include: ci/*.yml

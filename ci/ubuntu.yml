@@ -1,0 +1,23 @@
+iso-ubuntu2404:
+  needs: ["prepare"]
+  stage: iso-ubuntu2404
+  before_script:
+    - bash -c "bash ci/sed.sh '$LIN_PASS' '$LIN_HASH'"
+  script:
+    - bin/packer validate --syntax-only iso-ubuntu2404.pkr.hcl
+    - PACKER_LOG=1 bin/packer build -force iso-ubuntu2404.pkr.hcl
+    - cp iso-ubuntu2404/iso-ubuntu2404.raw /opt/packer/iso-ubuntu2404.raw
+  rules:
+    - if: ($OS == "iso-ubuntu2404")
+
+img-ubuntu2404:
+  needs: ["prepare"]
+  stage: img-ubuntu2404
+  before_script:
+    - bash -c "bash ci/sed.sh '$LIN_PASS' '$LIN_HASH'"
+  script:
+    - bin/packer validate --syntax-only img-ubuntu2404.pkr.hcl
+    - PACKER_LOG=1 bin/packer build -force img-ubuntu2404.pkr.hcl
+    - cp img-ubuntu2404/img-ubuntu2404.raw /opt/packer/img-ubuntu2404.raw
+  rules:
+    - if: ($OS == "img-ubuntu2404")

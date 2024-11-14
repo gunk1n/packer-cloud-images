@@ -1,7 +1,7 @@
 source "qemu" "example" {
   iso_url           = "https://releases.ubuntu.com/24.04/ubuntu-24.04.1-live-server-amd64.iso"
   iso_checksum      = "sha256:e240e4b801f7bb68c20d1356b60968ad0c33a41d00d828e74ceb3364a0317be9"
-  output_directory  = "iso-ubuntu2004"
+  output_directory  = "iso-ubuntu2404"
   shutdown_command  = "echo '{{ lin_pass }}' | sudo -S shutdown -P now"
   disk_size         = "10G"
   cpus              = "2"
@@ -10,7 +10,7 @@ source "qemu" "example" {
   ssh_username      = "administrator"
   ssh_password      = "{{ lin_pass }}"
   ssh_timeout       = "40m"
-  vm_name           = "iso-ubuntu2004.raw"
+  vm_name           = "iso-ubuntu2404.raw"
   net_device        = "virtio-net"
   disk_interface    = "virtio"
   boot_wait         = "10s"

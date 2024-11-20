@@ -4,7 +4,7 @@ run pipeplane
 OS=img-ubuntu2404
 OS=iso-ubuntu2404
 
-
+```
 apt install -y qemu-kvm virt-manager libvirt-daemon-system virtinst libvirt-clients bridge-utils
 mkdir /etc/qemu
 echo 'allow virbr0' > /etc/qemu/bridge.conf
@@ -25,3 +25,4 @@ virsh net-edit --network default
     </dhcp>
   </ip>
 </network>
+```

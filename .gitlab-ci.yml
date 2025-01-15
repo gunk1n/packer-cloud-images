@@ -1,5 +1,6 @@
 variables:
-  OS: ""
+  OS:
+    description: "[REQUIRED] OS name"
 workflow:
   name: $PIPELINE_NAME
   rules:

@@ -1,6 +1,6 @@
 source "qemu" "example" {
   iso_url           = "https://releases.ubuntu.com/24.04/ubuntu-24.04.1-live-server-amd64.iso"
-  iso_checksum      = "sha256:e240e4b801f7bb68c20d1356b60968ad0c33a41d00d828e74ceb3364a0317be9"
+  iso_checksum      = "file:https://releases.ubuntu.com/24.04/SHA256SUMS"
   output_directory  = "iso-ubuntu2404"
   shutdown_command  = "echo '{{ lin_pass }}' | sudo -S shutdown -P now"
   disk_size         = "10G"

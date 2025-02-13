@@ -1,6 +1,6 @@
 source "qemu" "example" {
   iso_url           = "https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img"
-  iso_checksum      = "sha256:5dc7f9c796442a51316d8431480fbe3f62cadbfde4d58a14d34dd987c01fd655"
+  iso_checksum      = "file:https://cloud-images.ubuntu.com/noble/current/SHA256SUMS"
   disk_image = "true"
   output_directory  = "img-ubuntu2404"
   shutdown_command  = "echo '{{ lin_pass }}' | sudo -S shutdown -P now"
